@@ -1,0 +1,13 @@
+USE agastya_admin;
+
+CREATE TABLE IF NOT EXISTS password_resets (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  admin_user_id INT UNSIGNED NOT NULL,
+  token VARCHAR(120) NOT NULL UNIQUE,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME DEFAULT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_password_resets_admin_user
+    FOREIGN KEY (admin_user_id) REFERENCES admin_users(id)
+    ON DELETE CASCADE
+) ENGINE=InnoDB;
